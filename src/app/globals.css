@@ -1,26 +1,265 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Radix Sky colors for light blue theme */
+  --color-sky-1: #0d1520;
+  --color-sky-2: #111a27;
+  --color-sky-3: #112840;
+  --color-sky-4: #113555;
+  --color-sky-5: #154467;
+  --color-sky-6: #1b537b;
+  --color-sky-7: #1f6692;
+  --color-sky-8: #197cae;
+  --color-sky-9: #7ce2fe;
+  --color-sky-10: #a8eeff;
+  --color-sky-11: #75c7f0;
+  --color-sky-12: #c2f3ff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Light mode (default) */
+:root {
+  --radius: 0.625rem;
+
+  /* Glass backgrounds - light */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.5);
+  --glass-bg-heavy: rgba(255, 255, 255, 0.85);
+  --glass-bg-primary: rgba(17, 40, 64, 0.08);
+
+  /* Blur values */
+  --glass-blur-sm: 8px;
+  --glass-blur: 12px;
+  --glass-blur-lg: 20px;
+
+  /* Glass borders - light */
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-border-light: rgba(0, 0, 0, 0.12);
+  --glass-border-primary: rgba(25, 124, 174, 0.25);
+
+  /* Glass shadows - light */
+  --glass-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.08);
+  --glass-shadow-lg: 0 8px 32px -4px rgba(0, 0, 0, 0.12);
+  --glass-shadow-glow: 0 0 40px -10px rgba(25, 124, 174, 0.15);
+  --glass-shadow-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+
+  /* Floating nav spacing */
+  --float-margin: 16px;
+
+  /* Light background */
+  --background: #fafafa;
+  --foreground: #111113;
+
+  /* Cards and popovers */
+  --card: #ffffff;
+  --card-foreground: #111113;
+  --popover: #ffffff;
+  --popover-foreground: #111113;
+
+  /* Primary - darker sky for contrast */
+  --primary: #197cae;
+  --primary-foreground: #ffffff;
+
+  /* Secondary */
+  --secondary: #f0f0f2;
+  --secondary-foreground: #111113;
+
+  /* Muted */
+  --muted: #f0f0f2;
+  --muted-foreground: #65656d;
+
+  /* Accent */
+  --accent: #e8f4fa;
+  --accent-foreground: #0d1520;
+
+  /* Destructive */
+  --destructive: #e5484d;
+
+  /* Borders and inputs */
+  --border: #e0e0e4;
+  --input: #e0e0e4;
+  --ring: #197cae;
+
+  /* Charts */
+  --chart-1: #197cae;
+  --chart-2: #1f6692;
+  --chart-3: #7ce2fe;
+  --chart-4: #1b537b;
+  --chart-5: #75c7f0;
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111113;
+  --sidebar-primary: #197cae;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8f4fa;
+  --sidebar-accent-foreground: #0d1520;
+  --sidebar-border: #e0e0e4;
+  --sidebar-ring: #197cae;
+}
+
+/* Dark mode */
+.dark {
+  /* Glass backgrounds */
+  --glass-bg: rgba(17, 17, 19, 0.6);
+  --glass-bg-subtle: rgba(17, 17, 19, 0.4);
+  --glass-bg-heavy: rgba(17, 17, 19, 0.8);
+  --glass-bg-primary: rgba(17, 40, 64, 0.5);
+
+  /* Glass borders */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-light: rgba(255, 255, 255, 0.12);
+  --glass-border-primary: rgba(124, 226, 254, 0.2);
+
+  /* Glass shadows */
+  --glass-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.3);
+  --glass-shadow-lg: 0 8px 32px -4px rgba(0, 0, 0, 0.4);
+  --glass-shadow-glow: 0 0 40px -10px rgba(124, 226, 254, 0.2);
+  --glass-shadow-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+
+  /* Dark background using Radix slate dark */
+  --background: #0a0a0b;
+  --foreground: #edeef0;
+
+  /* Cards and popovers */
+  --card: #111113;
+  --card-foreground: #edeef0;
+  --popover: #111113;
+  --popover-foreground: #edeef0;
+
+  /* Light blue primary - using Radix Sky */
+  --primary: #7ce2fe;
+  --primary-foreground: #0d1520;
+
+  /* Secondary */
+  --secondary: #1e1e21;
+  --secondary-foreground: #edeef0;
+
+  /* Muted */
+  --muted: #1e1e21;
+  --muted-foreground: #a0a0ab;
+
+  /* Accent - subtle sky tint */
+  --accent: #112840;
+  --accent-foreground: #c2f3ff;
+
+  /* Destructive */
+  --destructive: #e5484d;
+
+  /* Borders and inputs */
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #7ce2fe;
+
+  /* Charts using sky palette */
+  --chart-1: #7ce2fe;
+  --chart-2: #75c7f0;
+  --chart-3: #197cae;
+  --chart-4: #1f6692;
+  --chart-5: #1b537b;
+
+  /* Sidebar */
+  --sidebar: #0a0a0b;
+  --sidebar-foreground: #edeef0;
+  --sidebar-primary: #7ce2fe;
+  --sidebar-primary-foreground: #0d1520;
+  --sidebar-accent: #112840;
+  --sidebar-accent-foreground: #c2f3ff;
+  --sidebar-border: #27272a;
+  --sidebar-ring: #7ce2fe;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow), var(--glass-shadow-inset);
+  }
+
+  .glass-subtle {
+    background: var(--glass-bg-subtle);
+    backdrop-filter: blur(var(--glass-blur-sm));
+    -webkit-backdrop-filter: blur(var(--glass-blur-sm));
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow-inset);
+  }
+
+  .glass-heavy {
+    background: var(--glass-bg-heavy);
+    backdrop-filter: blur(var(--glass-blur-lg));
+    -webkit-backdrop-filter: blur(var(--glass-blur-lg));
+    border-color: var(--glass-border-light);
+    box-shadow: var(--glass-shadow-lg), var(--glass-shadow-inset);
+  }
+
+  .glass-primary {
+    background: var(--glass-bg-primary);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border-color: var(--glass-border-primary);
+    box-shadow: var(--glass-shadow), var(--glass-shadow-glow), var(--glass-shadow-inset);
+  }
+}
+
+/* Mobile performance fallback */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --glass-blur: 8px;
+    --glass-blur-lg: 12px;
+  }
 }

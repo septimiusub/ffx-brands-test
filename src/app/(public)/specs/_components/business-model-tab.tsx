@@ -31,7 +31,7 @@ export function BusinessModelTab() {
       <section id="subscription-tiers" className={sectionClass}>
         <h2 className="text-2xl font-bold tracking-tight">Subscription Tiers</h2>
         <p className="mt-2 text-muted-foreground">
-          Monthly billing. Invoice generation and spend tracking per organization.
+          Invoice generation and spend tracking per organization. Payment frequency is configurable per brand.
         </p>
         <div className="mt-6 overflow-x-auto">
           <Table>
@@ -39,6 +39,7 @@ export function BusinessModelTab() {
               <TableRow>
                 <TableHead>Tier</TableHead>
                 <TableHead>Price</TableHead>
+                <TableHead>Frequency</TableHead>
                 <TableHead>Key Features</TableHead>
               </TableRow>
             </TableHeader>
@@ -48,6 +49,14 @@ export function BusinessModelTab() {
                   <Badge variant="secondary">Light</Badge>
                 </TableCell>
                 <TableCell>&euro;499 / month</TableCell>
+                <TableCell>
+                  <div className="flex flex-wrap gap-1">
+                    <Badge variant="outline" className="text-xs">Monthly</Badge>
+                    <Badge variant="outline" className="text-xs">Quarterly</Badge>
+                    <Badge variant="outline" className="text-xs">Half-yearly</Badge>
+                    <Badge variant="outline" className="text-xs">Annual</Badge>
+                  </div>
+                </TableCell>
                 <TableCell>Full platform access, self-serve campaigns, ads, analytics, org workspace, team management</TableCell>
               </TableRow>
               <TableRow>
@@ -55,13 +64,31 @@ export function BusinessModelTab() {
                   <Badge variant="default">Platinum</Badge>
                 </TableCell>
                 <TableCell>&euro;999 / month</TableCell>
+                <TableCell>
+                  <div className="flex flex-wrap gap-1">
+                    <Badge variant="outline" className="text-xs">Monthly</Badge>
+                    <Badge variant="outline" className="text-xs">Quarterly</Badge>
+                    <Badge variant="outline" className="text-xs">Half-yearly</Badge>
+                    <Badge variant="outline" className="text-xs">Annual</Badge>
+                  </div>
+                </TableCell>
                 <TableCell>Everything in Light + dedicated account manager, campaign strategy support, priority onboarding, performance optimization</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell className="font-medium">
                   <Badge variant="outline">Exclusive</Badge>
                 </TableCell>
-                <TableCell>From &euro;9,999+ / month</TableCell>
+                <TableCell>
+                  <span className="text-muted-foreground italic">Custom pricing per agreement</span>
+                </TableCell>
+                <TableCell>
+                  <div className="flex flex-wrap gap-1">
+                    <Badge variant="outline" className="text-xs">Monthly</Badge>
+                    <Badge variant="outline" className="text-xs">Quarterly</Badge>
+                    <Badge variant="outline" className="text-xs">Half-yearly</Badge>
+                    <Badge variant="outline" className="text-xs">Annual</Badge>
+                  </div>
+                </TableCell>
                 <TableCell>Category ownership, ingredient cluster influence, premium placements, custom integrations, strategic partnership</TableCell>
               </TableRow>
             </TableBody>
@@ -95,9 +122,9 @@ export function BusinessModelTab() {
         <h2 className="text-2xl font-bold tracking-tight">Billing Model</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {[
-            { title: "Monthly Billing", desc: "All tiers billed monthly. No annual lock-in." },
-            { title: "Invoice Generation", desc: "Automatic invoices per billing period with PDF export." },
-            { title: "Spend Tracking", desc: "Real-time spend tracking per campaign, per channel." },
+            { title: "Payment Frequency", desc: "Brands choose monthly, quarterly (Q), half-yearly (H), or annual billing. Frequency is set per organization and can differ across tiers." },
+            { title: "Invoice Generation", desc: "Automatic invoices per billing period with PDF export. Invoices align to the chosen frequency cycle." },
+            { title: "Spend Tracking", desc: "Real-time spend tracking per campaign, per channel. Budget pacing adjusts to the billing period length." },
           ].map((item) => (
             <Card key={item.title} variant="glass">
               <CardHeader>

@@ -379,6 +379,59 @@ function AdEngineTab() {
             </p>
           </CardContent>
         </Card>
+
+        {/* Channel × Placement nuance */}
+        <Card variant="glass" className="mt-4">
+          <CardHeader>
+            <CardTitle className="text-base">Channel & Placement Nuances</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm text-muted-foreground">
+            <p>
+              The base formula applies across all channels, but the weight of each factor — and the competitive dynamics — differ significantly by channel and placement:
+            </p>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Channel</TableHead>
+                    <TableHead>Placement</TableHead>
+                    <TableHead>Auction Behavior</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell className="font-medium">Recipe Ads</TableCell>
+                    <TableCell>Home Feed</TableCell>
+                    <TableCell>Competes with the organic Home algo — promoted recipes are interleaved, so relevance weight is high to avoid degrading feed quality.</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Recipe Ads</TableCell>
+                    <TableCell>Explore / Search</TableCell>
+                    <TableCell>Easier to surface — dedicated sponsored slots with less organic competition. Bid weight matters more here.</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Ingredient Ads</TableCell>
+                    <TableCell>Ingredient List</TableCell>
+                    <TableCell>Direct 1:1 match against a specific ingredient. Relevance is binary (maps or doesn&apos;t). Auction is per-ingredient slot.</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Ingredient Ads</TableCell>
+                    <TableCell>Shopping Match</TableCell>
+                    <TableCell>Shown during list-building. Multiple products can appear — less zero-sum, but position within the list is auctioned.</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Media Ads</TableCell>
+                    <TableCell>Home / Explore / Cook Now</TableCell>
+                    <TableCell>Standard display auction. Cook Now placements have stricter frequency caps to avoid disrupting the cooking experience.</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </div>
+            <p className="italic">
+              Note: The current implementation uses the unified formula above. Per-channel weighting and placement-specific auction rules are planned for a future iteration.
+            </p>
+          </CardContent>
+        </Card>
       </section>
 
       <Separator />
